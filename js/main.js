@@ -75,13 +75,46 @@ document.querySelectorAll(".svc").forEach((card) => {
   });
 });
 
-// ---------- Contact form: opens the visitor's email app ----------
-document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+// ---------- Contact form: sends straight to Rajan's Gmail (FormSubmit, free) ----------
+// First message ever: FormSubmit emails an "Activate form" link to the inbox below. Click it once.
+const FORM_EMAIL = "rajangupttta9554@gmail.com";
+document.getElementById("contactForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target;
-  const subject = encodeURIComponent(`Portfolio enquiry from ${f.name.value}`);
-  const body = encodeURIComponent(`${f.service && f.service.value ? 'Service: ' + f.service.value + '\n\n' : ''}${f.message.value}\n\n— ${f.name.value} (${f.email.value})`);
-  window.location.href = `mailto:rajangupttta9554@gmail.com?subject=${subject}&body=${body}`;
+  const btn = f.querySelector('button[type="submit"]');
+  const status = f.querySelector(".form-status");
+  if (f._honey && f._honey.value) return; // spam bot
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+  status.className = "form-status";
+  status.textContent = "";
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: f.name.value,
+        email: f.email.value,
+        service: f.service.value || "Not selected",
+        message: f.message.value,
+        _subject: `Portfolio enquiry from ${f.name.value}`,
+        _replyto: f.email.value,
+        _template: "table",
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) === "false") throw new Error(data.message || "Send failed");
+    status.classList.add("ok");
+    status.textContent = "Thanks! Your message has been sent. I'll reply soon.";
+    f.reset();
+  } catch (err) {
+    status.classList.add("err");
+    status.innerHTML = `Couldn't send right now. Please email me at <a href="mailto:${FORM_EMAIL}">${FORM_EMAIL}</a>.`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = old;
+  }
 });
 
 // ---------- Count-up numbers ----------

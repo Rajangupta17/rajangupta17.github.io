@@ -641,3 +641,11 @@ html.export-mode .float-icons, html.export-mode .hero-3d { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; margin-top: 40px; padding: 22px; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
 }
+
+/* Contact form: honeypot + send status */
+.c-form .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status { font-size: .88rem; margin-top: 4px; min-height: 1.2em; }
+.form-status.ok { color: #7ee2a8; }
+.form-status.err { color: #ff9b9b; }
+.form-status a { color: var(--c1); text-decoration: underline; }
+.c-form button[disabled] { opacity: .7; cursor: wait; }
