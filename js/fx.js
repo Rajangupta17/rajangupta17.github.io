@@ -109,6 +109,7 @@
       "fa-solid fa-clapperboard", "fa-solid fa-palette", "fa-solid fa-code", "fa-solid fa-bullhorn",
       "fa-solid fa-location-dot", "fa-solid fa-pen-to-square", "fa-solid fa-chart-line", "fa-solid fa-swatchbook",
     ];
+    if (innerWidth <= 720) return; // phones: no floating icons (cleaner)
     const count = TOUCH ? 12 : list.length;
     const layer = document.createElement("div");
     layer.className = "float-icons";
