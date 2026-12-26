@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root { --gold:#f5c451; --gold2:#d99a1e; --navy:#4f7cff; --bg:#050813; --muted:#9aa3b8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:520px; height:600px; overflow:hidden; background:var(--bg); font-family:Inter,sans-serif; color:#f3f1ea; }
+  .stage { position:relative; width:520px; height:600px; overflow:hidden;
+    background: radial-gradient(70% 55% at 15% 0%, rgba(245,196,81,.28), transparent 70%),
+                radial-gradient(70% 60% at 100% 100%, rgba(79,124,255,.35), transparent 70%), var(--bg); }
+  .card { position:absolute; inset:22px; border-radius:28px; background:linear-gradient(150deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    border:1px solid rgba(245,196,81,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.15); overflow:hidden; }
+  .top { position:absolute; top:22px; left:26px; right:26px; display:flex; justify-content:space-between; align-items:center; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+  .count { color:var(--muted); letter-spacing:.1em; }
+  .bars { position:absolute; top:50px; left:26px; right:26px; display:flex; gap:6px; }
+  .bars i { flex:1; height:3px; border-radius:3px; background:rgba(255,255,255,.14); position:relative; overflow:hidden; }
+  .bars i b { position:absolute; inset:0; width:0; background:linear-gradient(90deg,#fff0c2,var(--gold)); }
+  .slide { position:absolute; left:0; right:0; top:74px; bottom:0; padding:22px 26px; }
+  .ic { width:62px; height:62px; border-radius:18px; display:grid; place-items:center; font-size:26px; color:#0a1430;
+    background:linear-gradient(135deg,#fff0c2,var(--gold) 50%,var(--gold2)); box-shadow:0 10px 30px rgba(245,196,81,.35); }
+  h2 { font-family:'Space Grotesk',sans-serif; font-size:32px; line-height:1.05; margin:18px 0 8px; letter-spacing:-.02em; }
+  p.s { color:var(--muted); font-size:14px; line-height:1.5; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+  .chips span { padding:6px 12px; border-radius:999px; font-size:12.5px; border:1px solid rgba(245,196,81,.35); background:rgba(245,196,81,.08); color:#f7e7bf; }
+  .viz { position:absolute; left:26px; right:26px; bottom:26px; height:150px; border-radius:18px; background:rgba(5,8,19,.55); border:1px solid rgba(255,255,255,.08); overflow:hidden; }
+  /* viz parts */
+  .sw { position:absolute; top:28px; width:62px; height:94px; border-radius:14px; }
+  .aa { position:absolute; right:22px; top:22px; font-family:'Space Grotesk'; font-size:72px; font-weight:700; line-height:1; color:var(--gold); }
+  .aa small { display:block; font-size:12px; font-family:Inter; font-weight:500; color:var(--muted); letter-spacing:.1em; margin-top:6px; }
+  .post { position:absolute; top:16px; width:110px; height:118px; border-radius:12px; background:#0e1428; border:1px solid rgba(255,255,255,.1); overflow:hidden; }
+  .post .im { height:74px; }
+  .post .ln { height:6px; border-radius:3px; background:rgba(255,255,255,.18); margin:8px 8px 0; }
+  .post .rx { display:flex; gap:8px; padding:6px 8px; font-size:11px; color:var(--gold); }
+  .track { position:absolute; left:52px; right:16px; height:20px; border-radius:5px; }
+  .tlab { position:absolute; left:14px; font-size:10px; color:var(--muted); font-weight:600; }
+  .clip { position:absolute; top:0; bottom:0; border-radius:5px; }
+  .head { position:absolute; top:12px; bottom:12px; width:2px; background:#fff; box-shadow:0 0 10px #fff; }
+  .head::before { content:""; position:absolute; top:-6px; left:-5px; border:6px solid transparent; border-top-color:#fff; }
+  .wf { position:absolute; border-radius:6px; border:1.5px dashed rgba(245,196,81,.55); }
+  .cur { position:absolute; font-size:18px; color:#fff; filter:drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
+  .code { position:absolute; left:16px; top:14px; right:16px; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; line-height:1.75; }
+  .k { color:var(--navy); } .t { color:var(--gold); } .g { color:#7c869e; }
+  .search { position:absolute; left:16px; right:16px; top:16px; height:34px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); display:flex; align-items:center; gap:10px; padding:0 14px; font-size:13px; color:#d6d9e3; }
+  .res { position:absolute; left:16px; right:16px; height:26px; display:flex; align-items:center; gap:10px; }
+  .res em { font-style:normal; font-size:11px; font-weight:700; color:#0a1430; background:var(--gold); border-radius:6px; padding:2px 7px; }
+  .res i { display:block; height:7px; border-radius:4px; background:rgba(255,255,255,.18); }
+  .stat { position:absolute; right:16px; bottom:12px; font-family:'Space Grotesk'; font-weight:700; font-size:22px; color:var(--gold); text-align:right; line-height:1; }
+  .stat small { display:block; font-family:Inter; font-size:10.5px; font-weight:500; color:var(--muted); margin-top:3px; }
+</style></head>
+<body><div class="stage"><div class="card">
+  <div class="top"><span>Skills & Expertise</span><span class="count" id="count">01 / 06</span></div>
+  <div class="bars" id="bars"></div>
+  <div id="slides"></div>
+</div></div>
+<script>
+const S = [
+ {ic:"fa-gem", t:"Digital Branding", s:"Visuals that stay on-brand across web, social and print.",
+  c:["Brand Identity","Graphic Design","Banners & Carousels","Email Templates","Print & Signage"], v:"brand"},
+ {ic:"fa-hashtag", t:"Social Media Marketing", s:"Plan, post and grow — content that people stop for.",
+  c:["Content Calendars","Instagram","LinkedIn","YouTube Shorts","Meta Ads","Audience Targeting"], v:"social"},
+ {ic:"fa-film", t:"Video Editing", s:"Hook-first scripts, then reels and podcasts cut to rhythm.",
+  c:["Script Writing & Hooks","Reels Editing","Podcast Editing","Premiere Pro","Subtitles","Colour & Audio"], v:"video"},
+ {ic:"fa-pen-nib", t:"UI/UX Design", s:"From user journey to clickable prototype in Figma.",
+  c:["Figma","Framer","Wireframing","Prototyping","Case Studies","Design Systems"], v:"ux"},
+ {ic:"fa-code", t:"Web Development", s:"Responsive, fast websites — coded or on a CMS.",
+  c:["WordPress","Shopify","Framer","HTML","CSS","JavaScript"], v:"web"},
+ {ic:"fa-magnifying-glass-chart", t:"SEO & AIO", s:"Pages that rank on Google and get cited by AI answers.",
+  c:["100+ GMB Profiles","On-Page SEO","Keyword & Intent Research","Website CMS","AIO"], v:"seo"},
+];
+const HOLD = 2.4, TR = 0.55, PER = HOLD + TR, TOTAL = PER * S.length;
+const bars = document.getElementById("bars"), wrap = document.getElementById("slides");
+S.forEach(() => bars.insertAdjacentHTML("beforeend", "<i><b></b></i>"));
+const ease = x => x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a,x));
+
+function viz(kind, lt) {           // lt = seconds into this slide
+  if (kind==="brand") {
+    const cols=["#f5c451","#d99a1e","#4f7cff","#0a1430","#f7ecd2"];
+    return cols.map((c,i)=>{const k=ease(clamp((lt-.15-i*.12)/.5));return `<div class="sw" style="width:50px;left:${18+i*40}px;background:${c};border:1px solid rgba(255,255,255,.15);transform:translateY(${(1-k)*40}px) rotate(${(i-2)*4*k}deg);opacity:${k}"></div>`}).join("")
+      + `<div class="aa" style="opacity:${clamp((lt-.6)/.4)}">Aa<small>TYPE · COLOUR · LOGO</small></div>`;
+  }
+  if (kind==="social") {
+    const grads=["linear-gradient(135deg,#f5c451,#d99a1e)","linear-gradient(135deg,#4f7cff,#1b2a66)","linear-gradient(135deg,#f7ecd2,#f5c451)"];
+    return grads.map((g,i)=>{const k=ease(clamp((lt-.1-i*.15)/.5));const like=clamp((lt-1.1-i*.2)/.3);
+      return `<div class="post" style="left:${16+i*124}px;transform:translateY(${(1-k)*50}px);opacity:${k}"><div class="im" style="background:${g}"></div><div class="rx"><span style="transform:scale(${1+.5*Math.sin(Math.PI*like)})"><i class="fa-${like>0?'solid':'regular'} fa-heart"></i></span><i class="fa-regular fa-comment"></i><i class="fa-regular fa-paper-plane"></i></div><div class="ln" style="width:70%;margin-top:0"></div></div>`}).join("");
+  }
+  if (kind==="video") {
+    const rows=[["V2",14,[[0,.30,"#4f7cff"],[.42,.75,"#4f7cff"]]],["V1",48,[[0,.46,"#f5c451"],[.48,1,"#d99a1e"]]],["A1",82,[[0,1,"rgba(255,255,255,.22)"]]],["T",116,[[.05,.28,"#f7ecd2"],[.34,.6,"#f7ecd2"],[.66,.92,"#f7ecd2"]]]];
+    const W=420;
+    let h=rows.map(([lab,y,clips])=>`<span class="tlab" style="top:${y+4}px">${lab}</span><div class="track" style="top:${y}px">`+clips.map(([a,b,c])=>`<div class="clip" style="left:${a*100}%;width:${(b-a)*100-1}%;background:${c};opacity:.85"></div>`).join("")+`</div>`).join("");
+    const x=52+ (W-68)*clamp(lt/HOLD);
+    return h+`<div class="head" style="left:${x}px"></div>`;
+  }
+  if (kind==="ux") {
+    const boxes=[[14,14,130,122],[156,14,254,30],[156,54,120,82],[288,54,122,36],[288,100,122,36]];
+    let h=boxes.map(([x,y,w,hh],i)=>{const k=clamp((lt-.1-i*.18)/.35);return `<div class="wf" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;opacity:${k};${i===3&&lt>1.5?'background:rgba(245,196,81,.25);border-style:solid':''}"></div>`}).join("");
+    const k=ease(clamp((lt-.8)/.7)); const cx=60+(330-60)*k, cy=110+(64-110)*k;
+    return h+`<i class="fa-solid fa-arrow-pointer cur" style="left:${cx}px;top:${cy}px;transform:scale(${lt>1.5&&lt<1.7?.8:1})"></i>`;
+  }
+  if (kind==="web") {
+    const lines=[`<span class="k">&lt;section</span> <span class="t">class</span>=<span class="t">"hero"</span><span class="k">&gt;</span>`,
+      `&nbsp;&nbsp;<span class="k">&lt;h1&gt;</span>Grow your brand<span class="k">&lt;/h1&gt;</span>`,
+      `&nbsp;&nbsp;<span class="k">&lt;a</span> <span class="t">href</span>=<span class="t">"#contact"</span><span class="k">&gt;</span>Let's talk<span class="k">&lt;/a&gt;</span>`,
+      `<span class="k">&lt;/section&gt;</span>`, `<span class="g">/* responsive · fast · SEO-ready */</span>`];
+    const chars = Math.floor(lt*55); let n=0;
+    // reveal by line
+    return `<div class="code">`+lines.map((l,i)=>`<div style="opacity:${clamp((lt-i*.3)/.25)}">${l}</div>`).join("")+`</div>`;
+  }
+  if (kind==="seo") {
+    const q="best cafe in delhi"; const n=Math.floor(clamp(lt/1.1)*q.length);
+    let h=`<div class="search"><i class="fa-solid fa-magnifying-glass" style="color:var(--gold)"></i>${q.slice(0,n)}<span style="opacity:${Math.floor(lt*3)%2}">|</span></div>`;
+    [0,1,2].forEach(i=>{const k=ease(clamp((lt-1.15-i*.2)/.4));h+=`<div class="res" style="top:${62+i*28}px;opacity:${k};transform:translateX(${(1-k)*30}px)"><em>#${i+1}</em><i style="width:${[62,48,40][i]}%"></i></div>`});
+    return h+`<div class="stat" style="opacity:${clamp((lt-1.7)/.4)}">2,000+<small>pages optimised</small></div>`;
+  }
+  return "";
+}
+function slideHTML(i, lt) {
+  const d=S[i];
+  return `<div class="ic"><i class="fa-solid ${d.ic}"></i></div><h2>${d.t}</h2><p class="s">${d.s}</p>
+    <div class="chips">${d.c.map((c,j)=>`<span style="opacity:${clamp((lt-.15-j*.07)/.3)};transform:translateY(${(1-clamp((lt-.15-j*.07)/.3))*8}px)">${c}</span>`).join("")}</div>
+    <div class="viz">${viz(d.v, lt)}</div>`;
+}
+window.render = function (t) {
+  t = ((t % TOTAL) + TOTAL) % TOTAL;
+  const i = Math.floor(t / PER), lt = t - i*PER;
+  document.getElementById("count").textContent = String(i+1).padStart(2,"0")+" / 0"+S.length;
+  [...bars.children].forEach((b,j)=>{ b.firstChild.style.width = (j<i?100: j>i?0: clamp(lt/PER)*100)+"%"; });
+  let html = `<div class="slide" style="transform:translateX(0)">${slideHTML(i, lt)}</div>`;
+  if (lt > HOLD) {               // transition to next
+    const k = ease((lt-HOLD)/TR), n=(i+1)%S.length;
+    html = `<div class="slide" style="transform:translateX(${-k*110}%);opacity:${1-k}">${slideHTML(i, lt)}</div>
+            <div class="slide" style="transform:translateX(${(1-k)*110}%);opacity:${k}">${slideHTML(n, 0)}</div>`;
+  }
+  wrap.innerHTML = html;
+};
+window.TOTAL = TOTAL;
+render(0.9);
+</script></body></html>
