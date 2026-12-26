@@ -104,7 +104,7 @@
       "fa-brands fa-figma", "fa-brands fa-wordpress", "fa-brands fa-shopify", "fa-brands fa-instagram",
       "fa-brands fa-youtube", "fa-brands fa-meta", "fa-brands fa-google", "fa-brands fa-linkedin",
       "fa-brands fa-behance", "fa-brands fa-html5", "fa-brands fa-css3-alt", "fa-brands fa-js",
-      "fa-brands fa-facebook", "fa-brands fa-github", "fa-solid fa-film", "fa-solid fa-podcast",
+      "fa-brands fa-facebook", "fa-brands fa-python", "fa-solid fa-film", "fa-solid fa-podcast",
       "fa-solid fa-gem", "fa-solid fa-hashtag", "fa-solid fa-pen-nib", "fa-solid fa-magnifying-glass-chart",
       "fa-solid fa-clapperboard", "fa-solid fa-palette", "fa-solid fa-code", "fa-solid fa-bullhorn",
       "fa-solid fa-location-dot", "fa-solid fa-pen-to-square", "fa-solid fa-chart-line", "fa-solid fa-swatchbook",
