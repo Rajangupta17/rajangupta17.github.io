@@ -573,3 +573,9 @@ html.export-mode .float-icons, html.export-mode .hero-3d { display: none; }
 .skill-chips span:hover { background: rgba(var(--c1-rgb), .16); border-color: var(--c1); }
 .skill-block:nth-of-type(2) .skill-chips span { background: rgba(var(--c3-rgb), .08); border-color: rgba(var(--c3-rgb), .3); }
 @media (max-width: 720px) { .about-facts { grid-template-columns: 1fr; } }
+
+/* Footer social links with icons */
+.footer-grid a.f-social { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.f-social i { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: .9rem; color: var(--c1);
+  background: rgba(var(--c1-rgb), .1); border: 1px solid rgba(var(--c1-rgb), .3); transition: .25s; }
+.footer-grid a.f-social:hover i { background: var(--grad); color: var(--on-grad, #fff); border-color: transparent; transform: translateY(-2px); }
